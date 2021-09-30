@@ -77,13 +77,13 @@ Frees a page corrsponding to `pagenum`.
 ```cpp
 void file_read_page(int fd, pagenum_t pagenum, page_t* dest);
 ```
-Extracts **information from a page corresponding to *pagenum*** and stores them in **the page pointed by *dest***.
+Extracts information from a page corresponding to `pagenum` and stores them in **the page pointed by `dest`.
 
 ---
 ```cpp
 void file_write_page(int fd, pagenum_t pagenum, const page_t* src);
 ```
-Inserts **information of the page pointed by *src*** into **a page corresponding to *pagenum***.  
+Inserts information of the page pointed by `src` into a page corresponding to `pagenum`.  
 
 ---    
 ```cpp
