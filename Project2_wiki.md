@@ -95,7 +95,7 @@ Closes all the database files opened before, traversing linked-list `files`.
 ---
 
 ## Unittests description
-### **File Initialization**
+### File Initialization
 Open a database file and check if the file is opened.  
 ```cpp
 ASSERT_TRUE(fd >= 0);
@@ -110,7 +110,7 @@ Close all database files, remove the file, and check whether file is closed well
 ASSERT_EQ(is_removed, 0);
 ```
 ---
-### **Page Management**
+### Page Management
 Allocate 2 pages, free 1 page, and check free page number.
 ```cpp
 EXPECT_EQ(header.free_num, 2558);
@@ -119,7 +119,7 @@ Allocate 2559 pages, and check free page number.
 ```cpp
 EXPECT_EQ(header.free_num, 5118);
 ```
-### **Page I/O**
+### Page I/O
 Write "aaa...a"(4096 bytes) in an allocated page, read the page,  
 and check whether the read page and written content are the same.
 ```cpp
