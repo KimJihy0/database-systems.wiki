@@ -51,7 +51,6 @@ Disk space manager manages space on disk by:
     ```
 
 ## APIs description
----
  ```cpp
  int file_open_database_file(const char* pathname);
  ```
