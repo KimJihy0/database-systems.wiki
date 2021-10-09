@@ -6,7 +6,7 @@ Disk space manager manages space on disk by:
 * loading pages from disk to memory.
 * saving pages back to disk & ensuring writes.
 
-## file.h
+# file.h
 * The database file consists of a set of 4KiB pages.
     ```cpp
     #define PAGE_SIZE 0x1000                                    // = 4096
@@ -50,76 +50,70 @@ Disk space manager manages space on disk by:
     file* files;
     ```
 
-## APIs description
- ```cpp
- int file_open_database_file(const char* pathname);
- ```
-If a file identified by `pathname` exists, opens the file.  
-Otherwise, creates the file and write 2560 pages  
-(1 header page with `page_num` = 2560, `free_num` = 2559,  
-2559 free pages with `next_frpg` = (page# - 1)).  
-Finally it inserts file descriptor into `files`, and returns file descriptor.
+# APIs description
+* ```cpp
+  int file_open_database_file(const char* pathname);
+  ```
+    If a file identified by `pathname` exists, opens the file.  
+    Otherwise, creates the file and write 2560 pages  
+    (1 header page with `page_num` = 2560, `free_num` = 2559,  
+    2559 free pages with `next_frpg` = (page# - 1)).  
+    Finally it inserts file descriptor into `files`, and returns file descriptor.
 
----
-```cpp
-pagenum_t file_alloc_page(int fd);
-```
-If a free page exists, allocates and returns that page #.  
-Otherwise, creates free pages as much as number of pages,then alocates and returns a free page #.
+* ```cpp
+  pagenum_t file_alloc_page(int fd);
+  ```
+    If a free page exists, allocates and returns that page #.  
+    Otherwise, creates free pages as much as number of pages,then alocates and returns a free page #.
 
----
-```cpp
-void file_free_page(int fd, pagenum_t pagenum);
-```
-Frees a page corrsponding to `pagenum`.
+* ```cpp
+  void file_free_page(int fd, pagenum_t pagenum);
+  ```
+    Frees a page corrsponding to `pagenum`.
 
----
-```cpp
-void file_read_page(int fd, pagenum_t pagenum, page_t* dest);
-```
-Extracts information from a page corresponding to `pagenum` and stores them in **the page pointed by `dest`.
+* ```*cpp
+  void file_read_page(int fd, pagenum_t pagenum, page_t* dest);
+  ```
+    Extracts information from a page corresponding to `pagenum` and stores them in **the page pointed by `dest`.
 
----
-```cpp
-void file_write_page(int fd, pagenum_t pagenum, const page_t* src);
-```
-Inserts information of the page pointed by `src` into a page corresponding to `pagenum`.  
+* ```cpp
+  void file_write_page(int fd, pagenum_t pagenum, const page_t* src);
+  ```
+    Inserts information of the page pointed by `src` into a page corresponding to `pagenum`.  
+   
+* ```cpp
+  void file_close_database_file();
+  ```
+    Closes all the database files opened before, traversing linked-list `files`.
 
----    
-```cpp
-void file_close_database_file();
-```
-Closes all the database files opened before, traversing linked-list `files`.
 
----
-
-## Unittests description
-### File Initialization
-Open a database file and check if the file is opened.  
+# Unittests description
+## File Initialization
+* Open a database file and check if the file is opened.  
 ```cpp
 ASSERT_TRUE(fd >= 0);
 ```
 
-Check the size of the initial file.  
+* Check the size of the initial file.  
 ```cpp
 EXPECT_EQ(file_size, INITIAL_FILESIZE);
 ```
-Close all database files, remove the file, and check whether file is closed well.  
+* Close all database files, remove the file, and check whether file is closed well.  
 ```cpp
 ASSERT_EQ(is_removed, 0);
 ```
----
-### Page Management
-Allocate 2 pages, free 1 page, and check free page number.
+## Page Management
+* Allocate 2 pages, free 1 page, and check free page number.
 ```cpp
 EXPECT_EQ(header.free_num, 2558);
 ```
-Allocate 2559 pages, and check free page number.
+* Allocate 2559 pages, and check free page number.
 ```cpp
 EXPECT_EQ(header.free_num, 5118);
 ```
-### Page I/O
-Write "aaa...a"(4096 bytes) in an allocated page, read the page,  
+
+## Page I/O
+* Write "aaa...a"(4096 bytes) in an allocated page, read the page,  
 and check whether the read page and written content are the same.
 ```cpp
 for (int i = 0; i < 4096; i++) {
