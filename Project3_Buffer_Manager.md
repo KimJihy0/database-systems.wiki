@@ -25,8 +25,8 @@ reads requested page into a new frame.
 After Requestor Finishes
 * If page was not modified  
 unpins it.
-* If page was modified
-marks "dirty"(is_dirty = 1).
+* If page was modified  
+marks "dirty"(is_dirty = 1).  
 unpins it.  
 
 Replacement Policy(LRU)
