@@ -19,8 +19,6 @@ if frame “dirty”(is_dirty == 1), writes page to disk and marks “clean”(i
 reads requested page into frame.  
 updates LRU.  
 pins the page and returns its address  
-* If all frame is pinned(is_pinned > 0)  
-reads requested page into a new frame.  
 
 After Requestor Finishes
 * If page was not modified  
@@ -53,19 +51,19 @@ Replacement Policy(LRU)
     void buffer_free_page(int64_t table_id, pagenum_t page_num);
     ```
     performs similarly to APIs of disk manager. (file_alloc_page, file_free_page ...)  
-    **but when doubling pages, it is inefficient to all new pages is cached, so writes pages to disk.**
+    but when doubling pages, it is inefficient to all new pages is cached, so writes pages to disk.
     
 *   ```cpp
     int buffer_read_page(int64_t table_id, pagenum_t page_num, page_t ** dest);
     ```
     pins the page and returns its address.  
-    **if all buffers are in-use, reads page from disk.**
+    if all buffers are in-use, reads page from disk.<sup>[[1]](#footnote_1)</sup>
     
 *   ```cpp
     void buffer_write_page(int64_t table_id, pagenum_t page_num, page_t * const * src);
     ```
     marks "dirty" and unpins the page.  
-    **if page is not in pool, writes page to disk.**
+    if page is not in pool, writes page to disk.<sup>[[1]](#footnote_1)</sup>
 
 *   ```cpp
     // bpt.cc
@@ -79,5 +77,4 @@ Replacement Policy(LRU)
     ```
     if requestor finishes, unpins it as soon as.
 
-Since a situation that all buffers are in-use, even if the buffer is very small (even 1), it is performed.  
-However, in this case, the performance may be similar to or rather poor when there is no buffer manager.
+<a name="footnote_1">[1]</a>: Since all buffers have been processed in use, even if the buffer is very small (even if it is 1), it is performed. However, in this case, the performance may be similar to or rather poor when there is no buffer manager.
