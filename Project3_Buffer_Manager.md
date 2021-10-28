@@ -1,5 +1,6 @@
 # Buffer Manager
-Buffer manager caches on-disk pages. Disk manager APIs sholud be called only within the buffer manager layer.
+Buffer manager caches on-disk pages.  
+Disk manager APIs sholud be called only within the buffer manager layer.
 
 # 1. Design
 
