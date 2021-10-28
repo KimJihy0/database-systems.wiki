@@ -68,13 +68,13 @@ Replacement Policy(LRU)
 
 *   ```cpp
     // bpt.cc
-    int leaf_buffer_idx = buffer_read_page(table_id, leaf_pgnum, &leaf);
+    int leaf_buffer_idx = buffer_read_page(table_id, leaf_pgnum, &leaf);    // pin
     int free_space = leaf->free_space;
-    if (leaf_buffer_idx != -1) buffers[leaf_buffer_idx]->is_pinned--;
+    if (leaf_buffer_idx != -1) buffers[leaf_buffer_idx]->is_pinned--;       // unpin
 
-    buffer_read_page(table_id, new_page->left_child, &child);
+    buffer_read_page(table_id, new_page->left_child, &child);               // pin
     child->parent = new_pgnum;
-    buffer_write_page(table_id, new_page->left_child, &child); // unpin in buffer_write_page()
+    buffer_write_page(table_id, new_page->left_child, &child);              // unpin
     ```
     if requestor finishes, unpins it as soon as.
 
