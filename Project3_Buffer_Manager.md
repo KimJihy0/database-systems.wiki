@@ -1,7 +1,7 @@
 # Buffer Manager
 Buffer manager caches on-disk pages. Disk manager APIs sholud be called only within the buffer manager layer.
 
-# Design
+# 1. Design
 
 When a Page is Requested
 * If requested page is in pool  
@@ -33,7 +33,7 @@ Replacement Policy(LRU)
 * If a frame is requested, moves frame to tail of LRU linked-list.
 * If replacement is needed, searches frame from head to tail in LRU linked-list.
 
-# Implementation
+# 2. Implementation
 *   ```cpp
     int get_first_LRU_idx();
     int get_last_LRU_idx();
