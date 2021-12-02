@@ -1,4 +1,4 @@
-# Lock Manager
+# Milestone01. Lock Manager
 Transaction(TXN) provides 4 properties, ACID : Atomicity, Consistency, Isolation, Durability.  
 Lock Manager provides consistency, and isolation for concurrency control.  
 
@@ -39,7 +39,7 @@ lock_t* cur_obj = lock_entry->head;
 while (cur_obj != lock_obj) {
     // 2.
     if (cur_obj->record_id == record_id &&                              // are on the same object
-        cur_obj->owner_trx_id != trx_id &&                              // are by different txns
+        cur_obj->owner_trx_id != trx_id &&                              // are by different transactions
         (cur_obj->lock_mode == EXCLUSIVE || lock_mode == EXCLUSIVE)) {  // at least one of them is a write.
         ...
         // 3.
@@ -58,7 +58,7 @@ return 0;
 **Strict 2PL** protocol:
 * Txn must obtain a **S lock** before reading, and an **X lock** before writing.
 * Txn cannot get new locks after releasing any locks.
-* All locks released together when txn completes.
+* All locks released together when transaction completes.
 
 Strict 2PL guarantees conflict serializability without cascading aborts.
 
@@ -83,7 +83,7 @@ return trx_id;
 
 # 3. Deadlock detection
 **Deadlock**:  
-* Cycle of txns waiting for locks to be released by each other.  
+* Cycle of transactions waiting for locks to be released by each other.  
 
 Deadlock can be detected by waits-for graph.  
 Cyclic graph means taht deadlock exists.  
@@ -91,7 +91,7 @@ When deadlock is detected, abort should be performed.
 
 # Implementation
 I implemented deadlock detection as follows.
-0. Each txns has a member variable `waits_for_trx_id`.  
+0. Each transactions has a member variable `waits_for_trx_id`.  
 1. When conflict is detected, sets `waits_for_trx_id` to the `trx_id` of the conflicting lock.
 2. Before waiting for the conflicting lock, detects deadlock.  
 3. If deadlock is detected(cyclic graph), return and API calls `trx_abort()`.  
@@ -147,7 +147,7 @@ Abort should be executed in the following order.
 3. Remove the transaction table entry.
 
 # Implementation
-I implemented txn abort as follows.
+I implemented transaction abort as follows.
 0. When modifying records, logs them.
 1. Undos using the logs.
 2. Releases all acquired lock objects.
@@ -188,6 +188,7 @@ delete trx_table[trx_id];
 
 ```
 
+# Milestone02. Two Optimaization Techniques for the Lock Manager
 # 5. Lock compression
 Lock compression is an optimization technique for reducing space overhead for shaed locks.  
 It also complements the high overhead of fine granularity(in case of S lock).  
