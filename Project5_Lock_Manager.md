@@ -191,7 +191,7 @@ delete trx_table[trx_id];
 # Milestone02. Two Optimaization Techniques for the Lock Manager
 Lock compression is an optimization technique for reducing space overhead for shaed locks.  
 Implicit locking is an optimization technique for reducing space overhead for exclusive locks.  
-They also complements the high overhead of fine granularity(in case of S lock).  
+They also complements the high overhead of fine granularity.  
 # 1. Lock compression
 For convenience, I turn on the bitmap corresponding to the record even in the X_lock.
 
