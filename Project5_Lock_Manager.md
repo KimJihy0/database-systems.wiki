@@ -1,5 +1,5 @@
 # Milestone01. Lock Manager
-Transaction(TXN) provides 4 properties, ACID : Atomicity, Consistency, Isolation, Durability.  
+Transaction provides 4 properties, ACID : Atomicity, Consistency, Isolation, Durability.  
 Lock Manager provides consistency, and isolation for concurrency control.  
 
 * Consistency  
@@ -189,9 +189,10 @@ delete trx_table[trx_id];
 ```
 
 # Milestone02. Two Optimaization Techniques for the Lock Manager
-# 5. Lock compression
 Lock compression is an optimization technique for reducing space overhead for shaed locks.  
-It also complements the high overhead of fine granularity(in case of S lock).  
+Implicit locking is an optimization technique for reducing space overhead for exclusive locks.  
+They also complements the high overhead of fine granularity(in case of S lock).  
+# 1. Lock compression
 For convenience, I turn on the bitmap corresponding to the record even in the X_lock.
 
 # Implementation
@@ -221,9 +222,7 @@ if (lock_mode == SHARED) {
 ...
 ```
 
-# 6. Implicit locking
-Implicit locking is an optimization technique for reducing space overhead for exclusive locks.  
-It also complements the high overhead of fine granularity(in case of X lock).
+# 2. Implicit locking
 
 # Implementation
 I implemented implicit locking as follows.
