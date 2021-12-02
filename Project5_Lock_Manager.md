@@ -91,7 +91,6 @@ When deadlock is detected, abort should be performed.
 
 # Implementation
 I implemented deadlock detection as follows.  
-0. Each transactions has a member variable `waits_for_trx_id`.  
 1. When conflict is detected, sets `waits_for_trx_id` to the `trx_id` of the conflicting lock.
 2. Before waiting for the conflicting lock, detects deadlock.  
 3. If deadlock is detected(cyclic graph), return and API calls `trx_abort()`.  
@@ -148,10 +147,10 @@ Abort should be executed in the following order.
 
 # Implementation
 I implemented transaction abort as follows.
-0. When modifying records, logs them.
-1. Undos using the logs.
-2. Releases all acquired lock objects.
-3. Remove the transactino table entry.
+1. When modifying records, logs them.
+2. Undos using the logs.
+3. Releases all acquired lock objects.
+4. Remove the transactino table entry.
 
 ```cpp
 // db_update()
