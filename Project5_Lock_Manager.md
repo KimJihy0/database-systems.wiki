@@ -56,8 +56,7 @@ return 0;
 
 # 2. Strict two phase locking (2PL)
 **Strict 2PL** protocol:
-* Txn must obtain a **S lock** before reading, and an **X lock** before writing.
-* Txn cannot get new locks after releasing any locks.
+* Transaction must obtain a **S lock** before reading, and an **X lock** before writing.
 * All locks released together when transaction completes.
 
 Strict 2PL guarantees conflict serializability without cascading aborts.
@@ -86,7 +85,7 @@ return trx_id;
 * Cycle of transactions waiting for locks to be released by each other.  
 
 Deadlock can be detected by waits-for graph.  
-Cyclic graph means taht deadlock exists.  
+Cyclic graph means that deadlock exists.  
 When deadlock is detected, abort should be performed.
 
 # Implementation
