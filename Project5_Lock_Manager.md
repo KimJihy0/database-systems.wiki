@@ -5,7 +5,7 @@ Lock Manager provides consistency, and isolation for concurrency control.
 * Consistency  
 Transaction can only bring the database from one valid state to another, maintaining database invariants.
 * Isolation  
-Coucurrent execution of transactions leaves the database in the same state that would have been obtained if the transactions were executed sequentially.
+Concurrent execution of transactions leaves the database in the same state that would have been obtained if the transactions were executed sequentially.
 
 # 1. Conflict-serializable schedule  
 Two operations **conflict** if they:  
@@ -189,14 +189,14 @@ delete trx_table[trx_id];
 # Milestone02. Two Optimization Techniques for the Lock Manager
 Lock compression is an optimization technique for reducing space overhead for shared locks.  
 Implicit locking is an optimization technique for reducing space overhead for exclusive locks.  
-They also complements the high overhead of fine granularity.
+They also complement the high overhead of fine granularity.
 # 1. Lock compression
 For convenience, I turn on the bitmap corresponding to the record even in the X_lock.
 
 # Implementation
 I implemented lock compression as follows.
 1. Checks whether the shared lock can be acquired immediately in the record.
-2. If it is possible to acquire immidiately, turn on the bitmap corresponding to the record.
+2. If it is possible to acquire immediately, turn on the bitmap corresponding to the record.
 
 ```cpp
 // lock_acquire()
