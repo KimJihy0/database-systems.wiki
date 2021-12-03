@@ -3,7 +3,7 @@ Transaction provides 4 properties, ACID : Atomicity, Consistency, Isolation, Dur
 Lock Manager provides consistency, and isolation for concurrency control.  
 
 * Consistency  
-Transaction can only bring the database from one valid state to another, maintaing database invariants.
+Transaction can only bring the database from one valid state to another, maintaining database invariants.
 * Isolation  
 Coucurrent execution of transactions leaves the database in the same state that would have been obtained if the transactions were executed sequentially.
 
@@ -147,9 +147,9 @@ Abort should be executed in the following order.
 # Implementation
 I implemented transaction abort as follows.
 1. When modifying records, logs them.
-2. Undos using the logs.
+2. Undo using the logs.
 3. Releases all acquired lock objects.
-4. Remove the transactino table entry.
+4. Remove the transaction table entry.
 
 ```cpp
 // db_update()
@@ -187,7 +187,7 @@ delete trx_table[trx_id];
 ```
 
 # Milestone02. Two Optimization Techniques for the Lock Manager
-Lock compression is an optimization technique for reducing space overhead for shaed locks.  
+Lock compression is an optimization technique for reducing space overhead for shared locks.  
 Implicit locking is an optimization technique for reducing space overhead for exclusive locks.  
 They also complements the high overhead of fine granularity.
 # 1. Lock compression
