@@ -32,12 +32,12 @@ otherwise, go to 5.
 
 ```cpp
 // lock_aquire()
-// 1.
 ...
+// 1.
 lock_t* lock_obj = lock_alloc(record_id, lock_mode)
+// 2.
 lock_t* cur_obj = lock_entry->head;
 while (cur_obj != lock_obj) {
-    // 2.
     if (cur_obj->record_id == record_id &&                              // are on the same object
         cur_obj->owner_trx_id != trx_id &&                              // are by different transactions
         (cur_obj->lock_mode == EXCLUSIVE || lock_mode == EXCLUSIVE)) {  // at least one of them is a write.
@@ -46,9 +46,10 @@ while (cur_obj != lock_obj) {
         pthread_cond_wait(&cur_obj->cond_bar);
         ...
         // 4.
-        continue;
-    }
+        cur_obj = lock_entry->head;
+    } else {
     cur_obj = cur_obj->next_lock;
+    }
 }
 return 0;
 // 5.
@@ -157,7 +158,7 @@ I implemented transaction abort as follows.
 buffer_read_page(table_id, p_pgnum, &p);
 // 0.
 log_t log(table_id, p_pgnum, offset, size);
-memcpy(p->values + offset, value, new_val_size);
+memcpy((char*)p + offset, value, new_val_size);
 trx_table[trx_id]->logs.push(log);
 ...
 buffer_write_page(table_id, p_pgnum, &p);
@@ -169,7 +170,7 @@ page_t* p;
 while (!(trx_table[trx_id]->logs.empty())) {
     log_t* log = &(trx_table[trx_id]->logs.top());
     buffer_read_page(log->table_id, log->page_num);
-    memcpy(p->values + log->offset, log->old_value, log->size);
+    memcpy((char*)p + log->offset, log->old_value, log->size);
     buffer_write_page(log->table_id, log->page_num);
     trx_table[trx_id]->logs.pop();
 }
@@ -189,7 +190,7 @@ delete trx_table[trx_id];
 # Milestone02. Two Optimization Techniques for the Lock Manager
 Lock compression is an optimization technique for reducing space overhead for shared locks.  
 Implicit locking is an optimization technique for reducing space overhead for exclusive locks.  
-They also complement the high overhead of fine granularity.
+They also complement the high overhead of fine granularity(record lock).
 # 1. Lock compression
 For convenience, I turn on the bitmap corresponding to the record even in the X_lock.
 
@@ -228,7 +229,7 @@ I implemented implicit locking as follows.
 2. If there's a lock object, attaches the lock object to the lock table and waits.  
 Otherwise, checks whether the transaction with the trx id written in the tuple is active.
 3. If that transaction is active, in addition to own lock object, the lock object of the transaction that acquired the exclusive lock first must also be attached.  
-Otherwise, writes the trx id in the tuple to acquire the implicit lock.
+Otherwise, writes the trx id in the tuple to acquire the implicit lock and returns.
 
 
 ```cpp
