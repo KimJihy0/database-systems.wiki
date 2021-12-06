@@ -195,11 +195,28 @@ They also complement the high overhead of fine granularity(record lock).
 For convenience, I turn on the bitmap corresponding to the record even in the X_lock.
 
 # Implementation
-I implemented lock compression as follows.
+I mapped record and bit using slot index, so changed the `record_id` paramter to the `idx` parameter.  
+Since a page can have up to 64 slots, an 8-byte(64-bit) bitmap was declared as a member variable.  
+I implemented lock compression as follows.  
 1. Checks whether the shared lock can be acquired immediately in the record.
 2. If it is possible to acquire immediately, turn on the bitmap corresponding to the record.
 
 ```cpp
+// trx.h
+#define INIT_BIT(n)     (1UL << (n))
+#define GET_BIT(m, n)   (((m) >> (n)) & 1U)
+#define SET_BIT(m, n)   ({ (m) |= (1UL << (n)); })
+
+struct lock_t {
+    ...
+    uint64_t bitmap;
+};
+
+// lock_alloc()
+lock_t lock_obj = new lock_t;
+...
+lock_obj->bitmap = INIT_BIT(idx);
+
 // lock_acquire()
 ...
 if (lock_mode == SHARED) {
@@ -216,6 +233,13 @@ if (lock_mode == SHARED) {
             SET_BIT(lock_obj->bitmap, idx);
             return 0;
         }
+    }
+}
+...
+while (cur_obj != lock_obj) {
+    if (GET_BIT(cur_obj->bitmap, idx) != 0 &&
+        ...) {
+            ...
     }
 }
 ...
